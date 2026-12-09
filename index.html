@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stayora – Hotel Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo">Stay<i>o</i>ra</div><span>Free cancellation on most rooms</span>
+  </header>
+
+  <div class="hero">
+    <h1>Find a room that feels like a holiday.</h1>
+    <p>Pick your dates and guests. We show what is available and what it costs.</p>
+    <form class="search" id="sf" novalidate>
+      <div><label for="ci">Check-in</label><input type="date" id="ci" required></div>
+      <div><label for="co">Check-out</label><input type="date" id="co" required></div>
+      <div><label>Adults</label>
+        <div class="step"><button type="button" data-k="ad" data-d="-1" aria-label="Fewer adults">&minus;</button><b
+            id="ad">2</b><button type="button" data-k="ad" data-d="1" aria-label="More adults">+</button></div>
+      </div>
+      <div><label>Children</label>
+        <div class="step"><button type="button" data-k="ch" data-d="-1" aria-label="Fewer children">&minus;</button><b
+            id="ch">0</b><button type="button" data-k="ch" data-d="1" aria-label="More children">+</button></div>
+      </div>
+      <button class="btn" type="submit">Search rooms</button>
+    </form>
+  </div>
+  <div id="err" role="alert"></div>
+
+  <main id="res">
+    <aside aria-label="Filters">
+      <h3>Max price per night: $<span id="pv">400</span></h3>
+      <input type="range" id="pr" min="60" max="400" step="10" value="400">
+      <h3>Room type</h3>
+      <div class="chips" id="types"></div>
+      <h3>Amenities</h3>
+      <div id="ams"></div>
+      <button class="btn alt" id="reset" style="margin-top:14px;width:100%">Clear filters</button>
+    </aside>
+    <section>
+      <div class="top"><b id="count"></b>
+        <div><label for="sort" style="display:inline">Sort by </label><select id="sort">
+            <option value="rec">Recommended</option>
+            <option value="lo">Price: low to high</option>
+            <option value="hi">Price: high to low</option>
+            <option value="rt">Guest rating</option>
+          </select></div>
+      </div>
+      <div class="rooms" id="list"></div>
+    </section>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="dt">
+    <div class="mb" id="dbody"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
